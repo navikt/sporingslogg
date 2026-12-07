@@ -14,16 +14,16 @@ val jakartaAnnotationApiVersion = "3.0.0"
 val jakartaInjectApiVersion = "2.0.1"
 val mockOAuth2ServerVersion = "6.1.4"
 val springwebmvcpac4jVersion = "8.0.4"
-val mockkVersion = "1.14.12"
+val mockkVersion = "1.14.13"
 val springmockkVersion = "5.0.1"
 val junitplatformVersion = "6.1.3"
 val h2DbVersion = "2.5.252"
 val commonsLang3Version = "3.18.0"
 
 plugins {
-    kotlin("jvm") version "2.4.21"
-    kotlin("plugin.spring") version "2.4.21"
-    kotlin("plugin.jpa") version "2.4.21"
+    kotlin("jvm") version "2.5.0"
+    kotlin("plugin.spring") version "2.5.0"
+    kotlin("plugin.jpa") version "2.5.0"
     id("org.springframework.boot") version "4.2.0"
     id("io.spring.dependency-management") version "1.1.7"
     id("org.owasp.dependencycheck") version "13.0.0"
@@ -63,7 +63,7 @@ dependencies {
     implementation("org.slf4j:jcl-over-slf4j:${slf4jVersion}")
     implementation("io.micrometer:micrometer-registry-prometheus:${prometeusVersion}")
 
-    implementation("org.hibernate.validator:hibernate-validator:9.1.6.Final")
+    implementation("org.hibernate.validator:hibernate-validator:9.2.0.Final")
     implementation("no.nav.security:token-validation-core")
     implementation("no.nav.security:token-validation-spring:$tokensupportVersion")
     implementation("no.nav.security:token-validation-jaxrs:$tokensupportVersion")
