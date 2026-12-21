@@ -2,14 +2,14 @@ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.jetbrains.kotlin.gradle.tasks.KotlinJvmCompile
 
 val springkafkaVersion="4.0.1"
-val prometeusVersion= "1.18.0"
-val jacksonkotlinVersion= "2.23.0"
+val prometeusVersion= "1.18.1"
+val jacksonkotlinVersion= "2.23.1"
 val slf4jVersion= "2.0.20"
 val logstashlogbackVersion="9.0"
 val tokensupportVersion = "6.0.12"
 val tokensupporttestVersion = "2.0.5"
 val oracle11Version="23.26.4.0.0"
-val hibernateCoreVersion = "7.4.17.Final"
+val hibernateCoreVersion = "7.4.18.Final"
 val jakartaAnnotationApiVersion = "3.0.0"
 val jakartaInjectApiVersion = "2.0.1"
 val mockOAuth2ServerVersion = "7.0.2"
@@ -26,7 +26,7 @@ plugins {
     kotlin("plugin.jpa") version "2.5.0"
     id("org.springframework.boot") version "4.2.0"
     id("io.spring.dependency-management") version "1.1.7"
-    id("org.owasp.dependencycheck") version "13.0.0"
+    id("org.owasp.dependencycheck") version "13.1.0"
 }
 
 group = "no.nav.pensjon"
