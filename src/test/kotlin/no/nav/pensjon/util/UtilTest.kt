@@ -1,6 +1,5 @@
 package no.nav.pensjon.util
 
-import com.fasterxml.jackson.core.JsonParseException
 import no.nav.pensjon.TestHelper.mockLoggMeldingAsJson
 import no.nav.pensjon.TestHelper.mockNoneValidLoggMeldingJson
 import no.nav.pensjon.domain.LoggMelding
@@ -8,6 +7,8 @@ import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertNotNull
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.assertThrows
+import tools.jackson.core.exc.StreamReadException
+import java.time.LocalDateTime
 
 class UtilTest {
 
@@ -51,13 +52,21 @@ class UtilTest {
     }
 
     @Test
+    fun `reads both timestamp formats used in Kafka messages`() {
+        val forventet = LocalDateTime.of(2021, 10, 9, 10, 10)
+
+        assertEquals(forventet, LoggMelding.fromJson("""{"uthentingsTidspunkt":"2021-10-09T10:10:00"}""").uthentingsTidspunkt)
+        assertEquals(forventet, LoggMelding.fromJson("""{"uthentingsTidspunkt":[2021,10,9,10,10]}""").uthentingsTidspunkt)
+    }
+
+    @Test
     fun `from loggMelding json with wrong values`() {
 
         val json = """
             { "person": "11886512234", "mottaker": 938908909, tema: "PEN", "leverteData": 10, "behandlingsGrunnlag": "ikke tomt men tull" }
         """.trimIndent()
 
-        assertThrows<JsonParseException> {
+        assertThrows<StreamReadException> {
             LoggMelding.fromJson(json)
         }
 

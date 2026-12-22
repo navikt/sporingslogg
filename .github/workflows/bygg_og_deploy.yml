@@ -1,4 +1,4 @@
-name: Bygg og deploy v2
+name: Bygg og deploy
 
 on:
   push:
@@ -33,7 +33,7 @@ jobs:
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v6.5.0
         with:
-          gradle-version: 9.4.0
+          gradle-version: 9.9.4
       - name: Build and test with Gradle
         run: ./gradlew build --stacktrace
 
