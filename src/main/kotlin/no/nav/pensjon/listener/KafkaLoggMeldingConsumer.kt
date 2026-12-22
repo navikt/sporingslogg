@@ -1,8 +1,5 @@
 package no.nav.pensjon.listener
 
-import com.fasterxml.jackson.databind.ObjectMapper
-import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule
-import com.fasterxml.jackson.module.kotlin.KotlinModule
 import io.micrometer.core.instrument.Metrics
 import jakarta.annotation.PostConstruct
 import no.nav.pensjon.controller.LoggMeldingValidator.validateRequest
@@ -16,6 +13,9 @@ import org.slf4j.MDC
 import org.springframework.kafka.annotation.KafkaListener
 import org.springframework.kafka.support.Acknowledgment
 import org.springframework.stereotype.Service
+import tools.jackson.core.JacksonException
+import tools.jackson.databind.DeserializationFeature
+import tools.jackson.databind.json.JsonMapper
 import java.util.*
 import java.util.concurrent.CountDownLatch
 
@@ -25,7 +25,9 @@ class KafkaLoggMeldingConsumer(
     private val metricsHelper: MetricsHelper,
 ) {
 
-    private val mapper : ObjectMapper = ObjectMapper().registerModule(KotlinModule.Builder().build() ).registerModule(JavaTimeModule())
+    private val mapper = JsonMapper.builder()
+        .disable(DeserializationFeature.FAIL_ON_TRAILING_TOKENS)
+        .build()
     private val log = LoggerFactory.getLogger(javaClass)
     private lateinit var kafkaCounter: MetricsHelper.Metric
 
@@ -38,7 +40,16 @@ class KafkaLoggMeldingConsumer(
     fun getLatch() = latch
 
 
-    private fun temaJson(hendelse: String): String = try { mapper.readTree(hendelse)["tema"].asText() } catch (e: Exception) { "*UKJENT*" }
+    private fun temaJson(hendelse: String): String = try {
+        val tema = mapper.readTree(hendelse)["tema"]
+        when {
+            tema == null -> "*UKJENT*"
+            tema.isNull -> "null"
+            else -> tema.asString("")
+        }
+    } catch (_: JacksonException) {
+        "*UKJENT*"
+    }
 
     @KafkaListener(
         containerFactory = "aivenKafkaListenerContainerFactory",

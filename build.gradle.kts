@@ -1,30 +1,24 @@
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.jetbrains.kotlin.gradle.tasks.KotlinJvmCompile
+import org.slf4j.helpers.Slf4jEnvUtil.slf4jVersion
 
-val springkafkaVersion="4.0.1"
-val prometeusVersion= "1.18.1"
-val jacksonkotlinVersion= "2.23.1"
-val slf4jVersion= "2.0.20"
 val logstashlogbackVersion="9.0"
 val tokensupportVersion = "6.0.12"
 val tokensupporttestVersion = "2.0.5"
 val oracle11Version="23.26.4.0.0"
-val hibernateCoreVersion = "7.4.18.Final"
 val jakartaAnnotationApiVersion = "3.0.0"
 val jakartaInjectApiVersion = "2.0.1"
 val mockOAuth2ServerVersion = "7.0.2"
 val springwebmvcpac4jVersion = "8.0.4"
 val mockkVersion = "1.14.13"
 val springmockkVersion = "5.0.1"
-val junitplatformVersion = "6.1.3"
-val h2DbVersion = "2.5.252"
 val commonsLang3Version = "3.18.0"
 
 plugins {
     kotlin("jvm") version "2.5.0"
     kotlin("plugin.spring") version "2.5.0"
     kotlin("plugin.jpa") version "2.5.0"
-    id("org.springframework.boot") version "4.2.0"
+    id("org.springframework.boot") version "4.2.1"
     id("io.spring.dependency-management") version "1.1.7"
     id("org.owasp.dependencycheck") version "13.1.0"
 }
@@ -43,57 +37,36 @@ dependencies {
     implementation("org.jetbrains.kotlin:kotlin-reflect")
     implementation("org.springframework.boot:spring-boot-starter-webmvc")
     implementation("org.springframework.boot:spring-boot-starter-webclient")
-
     implementation("org.springframework.boot:spring-boot-starter-actuator")
-    implementation("org.springframework.boot:spring-boot-actuator")
     implementation("org.springframework.boot:spring-boot-starter-data-jpa")
-
     implementation("org.springframework.kafka:spring-kafka")
     implementation("com.oracle.database.jdbc:ojdbc11:${oracle11Version}")
-    implementation("org.hibernate.orm:hibernate-core:${hibernateCoreVersion}")
+    implementation("org.hibernate.validator:hibernate-validator:9.2.0.Final")
+    implementation("org.apache.commons:commons-lang3:3.22.0")
 
     implementation("jakarta.annotation:jakarta.annotation-api:$jakartaAnnotationApiVersion")
-    implementation("jakarta.inject:jakarta.inject-api:$jakartaInjectApiVersion")
     implementation("jakarta.persistence:jakarta.persistence-api:3.2.0")
-
-    implementation("com.fasterxml.jackson.module:jackson-module-kotlin:${jacksonkotlinVersion}")
-    implementation("com.fasterxml.jackson.datatype:jackson-datatype-jsr310:${jacksonkotlinVersion}")
-
+    implementation("tools.jackson.module:jackson-module-kotlin")
     implementation("net.logstash.logback:logstash-logback-encoder:${logstashlogbackVersion}")
-    implementation("org.slf4j:jcl-over-slf4j:${slf4jVersion}")
-    implementation("io.micrometer:micrometer-registry-prometheus:${prometeusVersion}")
-
-    implementation("org.hibernate.validator:hibernate-validator:9.2.0.Final")
+    implementation("io.micrometer:micrometer-registry-prometheus")
     implementation("no.nav.security:token-validation-core")
     implementation("no.nav.security:token-validation-spring:$tokensupportVersion")
     implementation("no.nav.security:token-validation-jaxrs:$tokensupportVersion")
     implementation("no.nav.security:token-client-spring:$tokensupportVersion")
-    implementation("org.apache.commons:commons-lang3:3.22.0")
 
     // mock - test
     testImplementation("no.nav.security:token-validation-test-support:${tokensupporttestVersion}")
     testImplementation("org.springframework.boot:spring-boot-starter-webmvc-test")
     testImplementation("org.springframework.boot:spring-boot-starter-restclient-test")
-    //testImplementation("io.dropwizard.metrics:metrics-core:4.2.38")
-    testImplementation("io.dropwizard.metrics5:metrics-core:5.0.8")
-
     testImplementation("no.nav.security:mock-oauth2-server:${mockOAuth2ServerVersion}")
     testImplementation("no.nav.security:token-validation-spring-test:${tokensupportVersion}")
-
     testImplementation("com.ninja-squad:springmockk:${springmockkVersion}")
     testImplementation("org.pac4j:spring-webmvc-pac4j:${springwebmvcpac4jVersion}")
-
     testImplementation("org.springframework.kafka:spring-kafka-test")
-
-    testImplementation("com.h2database:h2:$h2DbVersion")
+    testImplementation("com.h2database:h2")
     testImplementation("io.mockk:mockk:$mockkVersion")
-    testImplementation("org.junit.platform:junit-platform-suite-api:$junitplatformVersion")
+    testImplementation("org.junit.platform:junit-platform-suite-api")
 
-    testImplementation("org.springframework.boot:spring-boot-starter-test") {
-        exclude(module = "junit")
-        exclude(module = "mockito-core")
-        exclude(module = "junit-vintage-engine")
-    }
 }
 
 tasks {
@@ -105,7 +78,6 @@ tasks {
             exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
         }
     }
-
 
     withType<KotlinJvmCompile>().configureEach {
         compilerOptions {
@@ -119,7 +91,7 @@ tasks {
     }
 
     withType<Wrapper> {
-        gradleVersion = "9.2.1"
+        gradleVersion = "9.9.4"
     }
 
     configurations.all {

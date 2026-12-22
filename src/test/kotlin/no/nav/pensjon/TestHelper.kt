@@ -1,10 +1,10 @@
 package no.nav.pensjon
 
-import com.fasterxml.jackson.databind.Module
-import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule
-import com.fasterxml.jackson.module.kotlin.jacksonObjectMapper
 import no.nav.pensjon.domain.LoggInnslag
 import no.nav.pensjon.domain.LoggMelding
+import tools.jackson.databind.MapperFeature
+import tools.jackson.databind.cfg.DateTimeFeature
+import tools.jackson.module.kotlin.jacksonMapperBuilder
 import java.time.LocalDateTime
 
 object TestHelper {
@@ -75,9 +75,10 @@ object TestHelper {
     fun base64LevertData(): String = "TGV2ZXJ0ZURhdGEgZXIga3VuIGZvciBkdW1teVRlc3RpbmcgYXYgc3BvcmluZ3Nsb2dnIFRlc3Q="
 
     fun mapAnyToJson(data: Any): String {
-        @Suppress("CAST_NEVER_SUCCEEDS")
-        return jacksonObjectMapper()
-            .registerModule(JavaTimeModule() as Module)
+        return jacksonMapperBuilder()
+            .disable(MapperFeature.SORT_PROPERTIES_ALPHABETICALLY)
+            .enable(DateTimeFeature.WRITE_DATES_AS_TIMESTAMPS)
+            .build()
             .writerWithDefaultPrettyPrinter()
             .writeValueAsString(data)
     }
