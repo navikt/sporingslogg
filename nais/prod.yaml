@@ -51,10 +51,10 @@ spec:
     cpuThresholdPercentage: 80
   resources:
     limits:
-      memory: 725Mi
+      memory: 850Mi
     requests:
       cpu: 100m
-      memory: 650Mi
+      memory: 750Mi
   webproxy: true
   kafka:
     pool: nav-prod
